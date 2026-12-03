@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-labelledby="t">
+<title id="t">Arley 的终端风格主页横幅（窄屏版）</title>
+
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0 H0 V40" fill="none" stroke="#7fb2ff" stroke-width="1" stroke-opacity=".075"/>
+  </pattern>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1" fill="#ffffff" opacity=".035"/>
+  </pattern>
+  <radialGradient id="halo">
+    <stop offset="0" stop-color="#2f6bff" stop-opacity=".26"/>
+    <stop offset="1" stop-color="#2f6bff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#43e8ff" stop-opacity=".34"/>
+    <stop offset="1" stop-color="#43e8ff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="neon" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+
+
+<style>
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .line { animation: appear .55s ease-out; }
+  .cursor { animation: blink 1.05s steps(1, end) infinite; }
+  .spin { transform-origin: 352px 66px; animation: spin 7s linear infinite; }
+  .pulse { animation: pulse 1.8s ease-in-out infinite; }
+  .scanmove { animation: scan 9s linear infinite; }
+  @keyframes appear { from { opacity: .12; } to { opacity: 1; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @keyframes scan { from { transform: translateY(-8px); } to { transform: translateY(300px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .line, .cursor, .spin, .pulse, .scanmove { animation: none !important; }
+  }
+</style>
+
+<rect width="420" height="300" fill="#070b16"/>
+<rect width="420" height="300" fill="url(#grid)"/>
+<rect width="420" height="300" fill="url(#scan)"/>
+<circle cx="352" cy="66" r="140" fill="url(#halo)"/>
+<path d="M10 38 V10 H38 M410 38 V10 H382 M10 262 V290 H38 M410 262 V290 H382" fill="none" stroke="#ff4fd8" stroke-width="1.6" opacity=".55"/>
+
+<text class="mono" x="24" y="74" font-size="52" font-weight="700" letter-spacing="4" fill="#dbe7ff">ARLEY</text>
+<path d="M25 86 H178" stroke="#ff4fd8" stroke-width="3"/>
+<text class="mono" x="26" y="108" font-size="14" fill="#8298be">arley.cn</text>
+
+<circle cx="352" cy="66" r="44" fill="none" stroke="#29436e"/>
+<circle cx="352" cy="66" r="26" fill="none" stroke="#29436e" stroke-dasharray="3 6"/>
+<path d="M352 66 L396 66 A44 44 0 0 0 378 28 Z" fill="url(#sweep)" class="spin"/>
+<circle cx="352" cy="66" r="17" fill="#0b1224" stroke="#ff4fd8" stroke-width="1.2" filter="url(#neon)"/>
+<text class="mono" x="352" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#43e8ff">A</text>
+<circle cx="0" cy="0" r="3" fill="#ff4fd8">
+  <animateMotion dur="7s" repeatCount="indefinite" path="M352 22 A44 44 0 1 1 351.9 22"/>
+</circle>
+
+<rect x="20" y="122" width="380" height="132" rx="10" fill="#0b1224" stroke="#203458"/>
+<rect x="20" y="122" width="380" height="30" rx="10" fill="#101a31"/>
+<path d="M20 140 H400" stroke="#203458"/>
+<circle cx="37" cy="137" r="3" fill="#ff5f57"/><circle cx="49" cy="137" r="3" fill="#febc2e"/><circle cx="61" cy="137" r="3" fill="#28c840"/>
+<text class="mono" x="76" y="141" font-size="11" fill="#8298be">arley@arley.cn:~</text>
+<text class="mono line" style="animation-delay:.1s" x="36" y="176" font-size="13" fill="#43e8ff">$ whoami</text>
+<text class="mono line" style="animation-delay:.6s" x="36" y="200" font-size="13" fill="#dbe7ff">Arley</text>
+<text class="mono line" style="animation-delay:1.1s" x="36" y="224" font-size="13" fill="#43e8ff">$ ping arley.cn</text>
+<text class="mono line" style="animation-delay:1.6s" x="36" y="248" font-size="13" fill="#7dff9b">arley.cn ✓ ONLINE</text>
+
+<circle class="pulse" cx="28" cy="279" r="3.5" fill="#7dff9b"/>
+<text class="mono" x="39" y="283" font-size="10" fill="#8298be">ALL SYSTEMS NOMINAL</text>
+<text class="mono" x="400" y="283" text-anchor="end" font-size="10" fill="#8298be">SINCE 2021</text>
+<rect class="scanmove" x="0" y="0" width="420" height="2" fill="#ffffff" opacity=".5"/>
+</svg>
