@@ -1,10 +1,10 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-dark-mobile.svg?v=3">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-light-mobile.svg?v=3">
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-dark.svg?v=3">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-light.svg?v=3">
-    <img alt="Arley 的终端风格主页横幅" src="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-dark.svg?v=3" width="1080">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-dark-mobile.svg?v=4">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-light-mobile.svg?v=4">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-dark.svg?v=4">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-light.svg?v=4">
+    <img alt="Arley 的主页横幅：霓虹光环" src="https://raw.githubusercontent.com/arleycn/arleycn/master/assets/hero-dark.svg?v=4" width="1080">
   </picture>
 </p>
 
