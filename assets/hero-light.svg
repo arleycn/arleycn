@@ -1,86 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" width="1080" height="360" role="img" aria-labelledby="t">
-<title id="t">Arley 的终端风格主页横幅</title>
+<title id="t">Arley 的主页横幅：霓虹光环方案（light）</title>
 
 <defs>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M40 0 H0 V40" fill="none" stroke="#315b9c" stroke-width="1" stroke-opacity=".085"/>
-  </pattern>
-  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-    <rect width="4" height="1" fill="#315b9c" opacity=".03"/>
-  </pattern>
-  <radialGradient id="halo">
-    <stop offset="0" stop-color="#4b8bff" stop-opacity=".26"/>
-    <stop offset="1" stop-color="#4b8bff" stop-opacity="0"/>
+  <radialGradient id="bg" cx="72%" cy="48%" r="75%">
+    <stop offset="0" stop-color="#f7f4ff"/><stop offset=".55" stop-color="#eef3fc"/><stop offset="1" stop-color="#e6edf8"/>
   </radialGradient>
-  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#1f5fd6" stop-opacity=".24"/>
-    <stop offset="1" stop-color="#1f5fd6" stop-opacity="0"/>
+  <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#7b5cff"/><stop offset="1" stop-color="#e43f78"/>
   </linearGradient>
-  <filter id="neon" x="-60%" y="-60%" width="220%" height="220%">
-    <feGaussianBlur stdDeviation="5" result="b"/>
-    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#123a6b"/><stop offset=".48" stop-color="#4b3fa0"/><stop offset="1" stop-color="#c23b78"/>
+  </linearGradient>
+  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M36 0 H0 V36" fill="none" stroke="#8fa8cc" stroke-width="1" stroke-opacity=".32"/>
+  </pattern>
 </defs>
 
 
 <style>
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .line { animation: appear .55s ease-out; }
-  .cursor { animation: blink 1.05s steps(1, end) infinite; }
-  .spin { transform-origin: 855px 180px; animation: spin 7s linear infinite; }
-  .pulse { animation: pulse 1.8s ease-in-out infinite; }
-  .scanmove { animation: scan 9s linear infinite; }
-  @keyframes appear { from { opacity: .12; } to { opacity: 1; } }
-  @keyframes blink { 50% { opacity: 0; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes pulse { 50% { opacity: .35; } }
-  @keyframes scan { from { transform: translateY(-8px); } to { transform: translateY(360px); } }
-  @media (prefers-reduced-motion: reduce) {
-    .line, .cursor, .spin, .pulse, .scanmove { animation: none !important; }
-  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .sans{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .spin{transform-origin:0 0;animation:spin 16s linear infinite}
+  .spinrev{transform-origin:0 0;animation:spinrev 11s linear infinite}
+  .orbit{transform-origin:0 0;animation:spin 7s linear infinite}
+  .pulse{animation:pulse 2s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinrev{to{transform:rotate(-360deg)}}
+  @keyframes pulse{50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.spin,.spinrev,.orbit,.pulse{animation:none!important}}
 </style>
 
-<rect width="1080" height="360" fill="#f4f7fc"/>
+<rect width="1080" height="360" fill="url(#bg)"/>
 <rect width="1080" height="360" fill="url(#grid)"/>
-<rect width="1080" height="360" fill="url(#scan)"/>
-<circle cx="855" cy="180" r="225" fill="url(#halo)"/>
+<g stroke="#2f6bff" stroke-width="1" opacity=".10">
+  <path d="M0 286 H1080 M0 308 H1080 M0 330 H1080 M0 352 H1080"/>
+  <path d="M540 238 L-180 360 M540 238 L60 360 M540 238 L300 360 M540 238 L780 360 M540 238 L1260 360"/>
+</g>
 
-<path d="M14 50 V14 H50 M1066 50 V14 H1030 M14 310 V346 H50 M1066 310 V346 H1030" fill="none" stroke="#e43f78" stroke-width="2" opacity=".55"/>
+<g transform="translate(820,180)">
+  <circle r="172" fill="none" stroke="url(#grad)" stroke-width="1.5" opacity=".45"/>
+  <g class="spin"><circle r="150" fill="none" stroke="url(#grad)" stroke-width="2" stroke-dasharray="7 13"/></g>
+  <g class="spinrev"><circle r="120" fill="none" stroke="#e43f78" stroke-width="1.4" stroke-dasharray="2 11" opacity=".75"/></g>
+  <circle r="94" fill="#ffffff" stroke="url(#grad)" stroke-width="2"/>
+  <circle r="82" fill="none" stroke="#2f6bff" stroke-width="1" opacity=".2"/>
+  <text class="mono" x="0" y="20" text-anchor="middle" font-size="76" font-weight="800" fill="url(#word)" filter="url(#glow)">A</text>
+  <g class="orbit"><circle cx="0" cy="-150" r="5" fill="#2f6bff" filter="url(#glow)"/></g>
+</g>
 
-<rect x="36" y="44" width="612" height="272" rx="12" fill="#fbfcff" stroke="#c3d2e8"/>
-<rect x="36" y="44" width="612" height="38" rx="12" fill="#f1f5fc"/>
-<path d="M36 70 H648" stroke="#c3d2e8"/>
-<circle cx="59" cy="63" r="4" fill="#ff5f57"/><circle cx="75" cy="63" r="4" fill="#febc2e"/><circle cx="91" cy="63" r="4" fill="#28c840"/>
-<text class="mono" x="110" y="68" font-size="12" fill="#60759a">arley@arley.cn:~</text>
-<text class="mono pulse" x="624" y="68" text-anchor="end" font-size="11" fill="#0e9560">● LIVE</text>
-
-<text class="mono line" style="animation-delay:.1s" x="60" y="108" font-size="14" fill="#1f5fd6">$ whoami</text>
-<text class="mono line" style="animation-delay:.5s" x="60" y="133" font-size="16" fill="#142744">Arley</text>
-<text class="mono line" style="animation-delay:1s" x="60" y="158" font-size="14" fill="#1f5fd6">$ ls ./sites</text>
-<text class="mono line" style="animation-delay:1.4s" x="60" y="183" font-size="15" fill="#142744">arley.cn   blog   bm   pan</text>
-<text class="mono line" style="animation-delay:1.9s" x="60" y="208" font-size="14" fill="#1f5fd6">$ ping arley.cn</text>
-<text class="mono line" style="animation-delay:2.3s" x="60" y="233" font-size="15" fill="#0e9560">64 bytes from arley.cn — 12.4 ms  ✓ ONLINE</text>
-<text class="mono line" style="animation-delay:2.8s" x="60" y="258" font-size="14" fill="#1f5fd6">$ cat motto.txt</text>
-<text class="mono line" style="animation-delay:3.2s" x="60" y="283" font-size="15" fill="#142744">"Can't do anything, but can do everything."</text>
-<text class="mono" x="60" y="306" font-size="14" fill="#1f5fd6">$</text>
-<rect class="cursor" x="76" y="294" width="8" height="15" fill="#1f5fd6"/>
-
-<circle cx="855" cy="180" r="128" fill="none" stroke="#c6d6ee" stroke-width="1"/>
-<circle cx="855" cy="180" r="88" fill="none" stroke="#c6d6ee" stroke-width="1"/>
-<circle cx="855" cy="180" r="48" fill="none" stroke="#c6d6ee" stroke-width="1" stroke-dasharray="3 7"/>
-<path d="M855 180 L983 180 A128 128 0 0 0 936 90 Z" fill="url(#sweep)" class="spin"/>
-<path d="M855 44 V316 M719 180 H991" stroke="#c6d6ee" stroke-width="1" stroke-dasharray="2 10" opacity=".55"/>
-<circle cx="855" cy="180" r="35" fill="#fbfcff" stroke="#e43f78" stroke-width="1.5" filter="url(#neon)"/>
-<text class="mono" x="855" y="196" text-anchor="middle" font-size="42" font-weight="700" fill="#1f5fd6">A</text>
-<circle cx="0" cy="0" r="4" fill="#e43f78">
-  <animateMotion dur="7s" repeatCount="indefinite" path="M855 52 A128 128 0 1 1 854.9 52"/>
-</circle>
-<text class="mono" x="855" y="264" text-anchor="middle" font-size="22" letter-spacing="8" fill="#142744">ARLEY</text>
-<text class="mono" x="855" y="288" text-anchor="middle" font-size="11" letter-spacing="2" fill="#60759a">SINCE 2021</text>
-
-<path d="M36 326 H1044" stroke="#c3d2e8"/>
-<circle class="pulse" cx="44" cy="344" r="4" fill="#0e9560"/>
-<text class="mono" x="57" y="348" font-size="11" fill="#60759a">ALL SYSTEMS NOMINAL</text>
-<text class="mono" x="1044" y="348" text-anchor="end" font-size="11" fill="#60759a">KEEP IT SIMPLE</text>
-<rect class="scanmove" x="0" y="0" width="1080" height="2" fill="#315b9c" opacity=".5"/>
+<text class="mono" x="64" y="74" font-size="12" letter-spacing="4" fill="#4a6a96">ARLEY / 001</text>
+<text class="sans" x="58" y="172" font-size="82" font-weight="800" letter-spacing="5" fill="url(#word)" filter="url(#glow)">ARLEY</text>
+<path d="M64 194 H406" stroke="url(#grad)" stroke-width="3"/>
+<text class="sans" x="64" y="232" font-size="19" fill="#35527c">一个喜欢折腾代码、</text>
+<text class="sans" x="64" y="260" font-size="19" fill="#35527c">记录生活与技术碎碎念的普通人。</text>
+<g class="sans" font-size="12">
+  <rect x="64" y="286" width="84" height="26" rx="13" fill="#ffffff" stroke="#c3d2e8"/><text x="106" y="303" text-anchor="middle" fill="#4a6a96">写点东西</text>
+  <rect x="158" y="286" width="84" height="26" rx="13" fill="#ffffff" stroke="#c3d2e8"/><text x="200" y="303" text-anchor="middle" fill="#4a6a96">踩坑经验</text>
+  <rect x="252" y="286" width="84" height="26" rx="13" fill="#ffffff" stroke="#c3d2e8"/><text x="294" y="303" text-anchor="middle" fill="#4a6a96">日常观察</text>
+</g>
+<circle class="pulse" cx="1038" cy="28" r="4" fill="#2f6bff"/>
+<text class="mono" x="1024" y="32" text-anchor="end" font-size="10" letter-spacing="2" fill="#4a6a96">ONLINE</text>
 </svg>
