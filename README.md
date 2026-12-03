@@ -10,8 +10,8 @@
 
 <div align="center">
 
-<img alt="profile views" src="https://views.whatilearened.today/views/github/arleycn/arleycn.svg">
-<img alt="followers" src="https://img.shields.io/github/followers/arleycn?label=followers&style=for-the-badge&logo=github&logoColor=white&color=2f6bff">
+<img alt="profile views" src="https://views.whatilearened.today/views/github/arleycn/arleycn.svg" height="48">
+<img alt="followers" src="https://img.shields.io/github/followers/arleycn?label=followers&style=for-the-badge&logo=github&logoColor=white&color=2f6bff" height="48">
 
 </div>
 
