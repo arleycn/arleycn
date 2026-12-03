@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-labelledby="t">
+<title id="t">Arley 的主页横幅：霓虹光环方案（dark，窄屏）</title>
+
+<defs>
+  <radialGradient id="bg" cx="72%" cy="48%" r="75%">
+    <stop offset="0" stop-color="#1b1642"/><stop offset=".55" stop-color="#0b0a1d"/><stop offset="1" stop-color="#05050d"/>
+  </radialGradient>
+  <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#43e8ff"/><stop offset=".5" stop-color="#8f7bff"/><stop offset="1" stop-color="#ff4fd8"/>
+  </linearGradient>
+  <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7ff4ff"/><stop offset=".48" stop-color="#ffffff"/><stop offset="1" stop-color="#ff8adf"/>
+  </linearGradient>
+  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M36 0 H0 V36" fill="none" stroke="#7f8bff" stroke-width="1" stroke-opacity=".13"/>
+  </pattern>
+</defs>
+
+
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .sans{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .spin{transform-origin:0 0;animation:spin 16s linear infinite}
+  .spinrev{transform-origin:0 0;animation:spinrev 11s linear infinite}
+  .orbit{transform-origin:0 0;animation:spin 7s linear infinite}
+  .pulse{animation:pulse 2s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinrev{to{transform:rotate(-360deg)}}
+  @keyframes pulse{50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.spin,.spinrev,.orbit,.pulse{animation:none!important}}
+</style>
+
+<rect width="420" height="300" fill="url(#bg)"/>
+<rect width="420" height="300" fill="url(#grid)"/>
+<g stroke="#43e8ff" stroke-width="1" opacity=".13">
+  <path d="M0 248 H420 M0 268 H420 M0 288 H420"/>
+  <path d="M210 214 L-100 300 M210 214 L50 300 M210 214 L370 300"/>
+</g>
+
+<g transform="translate(344,76)">
+  <circle r="74" fill="none" stroke="url(#grad)" stroke-width="1.2" opacity=".5"/>
+  <g class="spin"><circle r="62" fill="none" stroke="url(#grad)" stroke-width="1.6" stroke-dasharray="4 8"/></g>
+  <g class="spinrev"><circle r="48" fill="none" stroke="#ff4fd8" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/></g>
+  <circle r="38" fill="#0b0a1d" stroke="url(#grad)" stroke-width="1.6"/>
+  <text class="mono" x="0" y="14" text-anchor="middle" font-size="38" font-weight="800" fill="url(#word)" filter="url(#glow)">A</text>
+  <g class="orbit"><circle cx="0" cy="-62" r="4" fill="#43e8ff" filter="url(#glow)"/></g>
+</g>
+
+<text class="mono" x="24" y="34" font-size="10" letter-spacing="3" fill="#7f8bff">ARLEY / 001</text>
+<text class="sans" x="22" y="88" font-size="52" font-weight="800" letter-spacing="3" fill="url(#word)" filter="url(#glow)">ARLEY</text>
+<path d="M24 102 H204" stroke="url(#grad)" stroke-width="2.5"/>
+<text class="sans" x="24" y="132" font-size="14" fill="#dce8ff">一个喜欢折腾代码、</text>
+<text class="sans" x="24" y="156" font-size="14" fill="#dce8ff">记录生活与技术碎碎念的普通人。</text>
+<g class="sans" font-size="11">
+  <rect x="24" y="244" width="78" height="24" rx="12" fill="#141530" stroke="#3b3f7a"/><text x="63" y="260" text-anchor="middle" fill="#9fb2e8">写点东西</text>
+  <rect x="110" y="244" width="78" height="24" rx="12" fill="#141530" stroke="#3b3f7a"/><text x="149" y="260" text-anchor="middle" fill="#9fb2e8">踩坑经验</text>
+  <rect x="196" y="244" width="78" height="24" rx="12" fill="#141530" stroke="#3b3f7a"/><text x="235" y="260" text-anchor="middle" fill="#9fb2e8">日常观察</text>
+</g>
+<circle class="pulse" cx="402" cy="22" r="3.5" fill="#43e8ff"/>
+</svg>
